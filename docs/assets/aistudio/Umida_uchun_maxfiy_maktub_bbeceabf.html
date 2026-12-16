@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Umida uchun — Maxfiy Maktub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Elegant Serif, Handwritten Cursive, and Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-burgundy: #2a0815;
+      --bg-dark: #0f0308;
+      --gold: #e5a95c;
+      --gold-light: #f7d49e;
+      --cream: #fdf8f2;
+      --crimson: #a81c34;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 35%, #340b1b 0%, #1d050f 55%, #0c0206 100%);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .font-serif-elegant {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Ambient floating particles */
+    #particles-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) scale(0.5);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.75;
+      }
+      80% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Falling rose petals & celebration confetti */
+    .falling-item {
+      position: fixed;
+      top: -60px;
+      pointer-events: none;
+      z-index: 60;
+      animation: fallDown linear forwards;
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translateY(-40px) rotate(0deg) translateX(0px);
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(50vh) rotate(180deg) translateX(25px);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg) translateX(-20px);
+        opacity: 0;
+      }
+    }
+
+    /* Keypad Buttons */
+    .pin-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(229, 169, 92, 0.18);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .pin-btn:hover {
+      background: rgba(229, 169, 92, 0.16);
+      border-color: rgba(229, 169, 92, 0.6);
+      box-shadow: 0 0 20px rgba(229, 169, 92, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .pin-btn:active {
+      transform: scale(0.92);
+      background: rgba(229, 169, 92, 0.3);
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shakeError 0.4s ease-in-out;
+    }
+
+    /* Stage transitions */
+    .stage-section {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      padding: 1.25rem;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .stage-section.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Polaroid Card */
+    .polaroid-card {
+      background: linear-gradient(145deg, #fffdf9 0%, #f5ebe0 100%);
+      color: #2b181e;
+      border-radius: 14px;
+      padding: 1.4rem 1.3rem 1.6rem;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(229, 169, 92, 0.25);
+      width: 100%;
+      max-width: 340px;
+      transition: transform 0.4s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-3px) rotate(-0.5deg);
+    }
+
+    /* 3D Envelope Styles */
+    .envelope-wrapper {
+      position: relative;
+      width: 310px;
+      height: 205px;
+      margin: 1rem auto;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #f9f1e6 0%, #eadbc8 100%);
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(180, 140, 100, 0.15);
+      overflow: hidden;
+    }
+
+    /* Envelope side & bottom folds */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 155px solid #f2e5d5;
+      border-right: 155px solid #efe0ce;
+      border-top: 105px solid transparent;
+      border-bottom: 100px solid #e6d3bc;
+      border-radius: 0 0 10px 10px;
+    }
+
+    /* Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 155px solid transparent;
+      border-right: 155px solid transparent;
+      border-top: 118px solid #dfd0bc;
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+      z-index: 4;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.18));
+    }
+
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e63956 0%, #9e112b 65%, #69081a 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.35), inset 0 -3px 6px rgba(50, 0, 10, 0.6);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      border: 2px solid rgba(255, 190, 200, 0.25);
+    }
+
+    .wax-seal:hover {
+      transform: translateX(-50%) scale(1.08);
+      box-shadow: 0 0 24px rgba(230, 57, 86, 0.65);
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(1.3);
+      pointer-events: none;
+    }
+
+    /* Letter Paper Modal / Unfolded Card */
+    .letter-paper {
+      background: linear-gradient(180deg, #fffdf9 0%, #f7efe4 100%);
+      color: #2c181d;
+      border-radius: 12px;
+      padding: 1.6rem 1.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(229, 169, 92, 0.35);
+      text-align: left;
+      width: 100%;
+      max-width: 360px;
+      transform: translateY(20px) scale(0.95);
+      opacity: 0;
+      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-paper.revealed {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Gold shimmer text */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f8dca8 0%, #e5a95c 50%, #f5cfa0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Primary & Secondary Pills */
+    .btn-gold {
+      background: linear-gradient(135deg, #e5a95c 0%, #c98638 100%);
+      color: #1c070e;
+      font-weight: 600;
+      border-radius: 9999px;
+      padding: 0.72rem 1.75rem;
+      box-shadow: 0 8px 24px rgba(229, 169, 92, 0.32);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(229, 169, 92, 0.48);
+    }
+
+    .btn-gold:active {
+      transform: scale(0.96);
+    }
+
+    .btn-outline-gold {
+      background: rgba(25, 6, 13, 0.75);
+      color: var(--gold-light);
+      border: 1px solid rgba(229, 169, 92, 0.45);
+      border-radius: 9999px;
+      padding: 0.7rem 1.65rem;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(229, 169, 92, 0.14);
+      border-color: var(--gold);
+    }
+
+    /* Runaway No button smooth transition */
+    #no-btn {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, font-size 0.2s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating ambient particles -->
+  <div id="particles-container"></div>
+
+  <!-- Top 4-Step Progress Bar -->
+  <header class="fixed top-5 left-0 right-0 z-30 flex justify-center items-center gap-2.5 px-4">
+    <div id="step-dot-1" class="h-1.5 w-7 rounded-full bg-[#e5a95c] transition-all duration-300 shadow-[0_0_8px_rgba(229,169,92,0.6)]"></div>
+    <div id="step-dot-2" class="h-1.5 w-4 rounded-full bg-white/20 transition-all duration-300"></div>
+    <div id="step-dot-3" class="h-1.5 w-4 rounded-full bg-white/20 transition-all duration-300"></div>
+    <div id="step-dot-4" class="h-1.5 w-4 rounded-full bg-white/20 transition-all duration-300"></div>
+  </header>
+
+  <!-- ==================== STAGE 1: PIN LOCK SCREEN ==================== -->
+  <section id="stage-1" class="stage-section active">
+    <!-- Glowing Heart Lock Icon -->
+    <div class="w-12 h-12 rounded-2xl bg-[#e5a95c]/15 border border-[#e5a95c]/30 flex items-center justify-center mb-4 shadow-[0_0_25px_rgba(229,169,92,0.22)]">
+      <svg class="w-6 h-6 text-[#e5a95c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="4" y="11" width="16" height="10" rx="3" />
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        <path d="M12 15.2c-.6-.7-1.7-.7-2.2 0-.5.6-.3 1.5.4 2.1L12 18.8l1.8-1.5c.7-.6.9-1.5.4-2.1-.5-.7-1.6-.7-2.2 0z" fill="#e5a95c" stroke="none"/>
+      </svg>
+    </div>
+
+    <p id="display-recipient-top" class="text-[11px] uppercase tracking-[0.26em] text-[#e5a95c] font-semibold mb-1.5">
+      UMIDA UCHUN
+    </p>
+    <h1 class="font-serif-elegant text-3xl sm:text-4xl font-semibold text-[#fdf8f2] mb-2">
+      Bu maktub qulflangan
+    </h1>
+    <p class="text-xs sm:text-sm text-[#fdf8f2]/70 max-w-[270px] leading-relaxed mb-5">
+      Ochish uchun faqat ikkimiz biladigan maxfiy kodni ter.
+    </p>
+
+    <!-- 4 PIN Dots -->
+    <div id="pin-dots" class="flex items-center justify-center gap-3.5 mb-2">
+      <span class="pin-dot w-3 h-3 rounded-full border border-[#e5a95c]/60 bg-transparent transition-all duration-200"></span>
+      <span class="pin-dot w-3 h-3 rounded-full border border-[#e5a95c]/60 bg-transparent transition-all duration-200"></span>
+      <span class="pin-dot w-3 h-3 rounded-full border border-[#e5a95c]/60 bg-transparent transition-all duration-200"></span>
+      <span class="pin-dot w-3 h-3 rounded-full border border-[#e5a95c]/60 bg-transparent transition-all duration-200"></span>
+    </div>
+
+    <!-- Subtle Hint / Status Text -->
+    <p id="pin-status" class="text-[11px] text-[#e5a95c]/80 h-5 mb-4 tracking-wide">
+      Maslahat: Tug'ilgan yilimiz
+    </p>
+
+    <!-- 3x3 Keypad (1 to 9) + 0/Clear row -->
+    <div class="grid grid-cols-3 gap-3.5 sm:gap-4 mb-5">
+      <button type="button" class="pin-btn" data-digit="1">1</button>
+      <button type="button" class="pin-btn" data-digit="2">2</button>
+      <button type="button" class="pin-btn" data-digit="3">3</button>
+      <button type="button" class="pin-btn" data-digit="4">4</button>
+      <button type="button" class="pin-btn" data-digit="5">5</button>
+      <button type="button" class="pin-btn" data-digit="6">6</button>
+      <button type="button" class="pin-btn" data-digit="7">7</button>
+      <button type="button" class="pin-btn" data-digit="8">8</button>
+      <button type="button" class="pin-btn" data-digit="9">9</button>
+      <button type="button" id="pin-clear" class="pin-btn !text-xs !font-sans text-white/60" title="Tozalash">C</button>
+      <button type="button" class="pin-btn" data-digit="0">0</button>
+      <button type="button" id="pin-back" class="pin-btn !text-sm !font-sans text-white/60" title="O'chirish">⌫</button>
+    </div>
+
+    <span class="text-[10px] uppercase tracking-[0.22em] text-white/30">
+      ONLINE TAKLIFNOMA
+    </span>
+  </section>
+
+  <!-- ==================== STAGE 2: MEMORY POLAROID CARD ==================== -->
+  <section id="stage-2" class="stage-section">
+    <div class="polaroid-card mb-6">
+      <p class="text-[10px] uppercase tracking-[0.22em] text-[#9b6b43] font-semibold mb-2">
+        BIZNING XOTIRALARIMIZ
+      </p>
+      <p id="display-memory-quote" class="font-serif-elegant italic text-lg sm:text-xl text-[#2c181d] leading-snug mb-4">
+        "Sen bilan har lahza — omonat emas, abadiy..."
+      </p>
+
+      <!-- Minimalist Line-Art SVG or Custom Photo Frame -->
+      <div id="polaroid-media-box" class="w-full aspect-[4/3] rounded-lg bg-[#f3e6d8] border border-[#e3cdb7] flex items-center justify-center overflow-hidden relative">
+        <!-- Custom uploaded image (hidden until uploaded) -->
+        <img id="custom-memory-img" src="" alt="Xotira" class="hidden w-full h-full object-cover" />
+
+        <!-- Default Line-Art Two Hands & Heart Illustration -->
+        <svg id="default-hands-svg" viewBox="0 0 260 190" class="w-4/5 h-4/5">
+          <!-- Soft warm glow behind heart -->
+          <circle cx="130" cy="68" r="28" fill="#e63956" opacity="0.12" />
+          <!-- Floating Red Heart -->
+          <path d="M130 82 C130 82 110 68 110 56 C110 49 116 44 122 44 C126 44 129 46 130 49 C131 46 134 44 138 44 C144 44 150 49 150 56 C150 68 130 82 130 82 Z"
+                fill="#c92a42" stroke="#9e192e" stroke-width="1.5"/>
+          <!-- Small sparkles -->
+          <path d="M98 48 L100 53 L105 55 L100 57 L98 62 L96 57 L91 55 L96 53 Z" fill="#d99245" opacity="0.8"/>
+          <path d="M162 42 L163.5 46 L167.5 47.5 L163.5 49 L162 53 L160.5 49 L156.5 47.5 L160.5 46 Z" fill="#d99245" opacity="0.8"/>
+          <!-- Left Hand Line Art -->
+          <path d="M22 135 C52 132 76 122 96 116 C108 112 122 112 132 118 C139 122 136 129 127 129 C117 129 109 127 104 128"
+                fill="none" stroke="#3a2328" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M22 154 C54 152 84 148 110 144 C124 142 138 139 144 133"
+                fill="none" stroke="#3a2328" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Right Hand Gently Holding Line Art -->
+          <path d="M238 124 C206 123 180 116 158 114 C144 113 134 117 128 123"
+                fill="none" stroke="#3a2328" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M238 145 C204 145 176 146 152 142 C138 140 124 136 116 132"
+                fill="none" stroke="#3a2328" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Intertwined fingers detail -->
+          <path d="M122 135 C128 138 136 137 141 132" fill="none" stroke="#3a2328" stroke-width="2" stroke-linecap="round"/>
+          <path d="M115 140 C123 144 132 143 138 138" fill="none" stroke="#3a2328" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <button id="to-stage-3-btn" type="button" class="btn-outline-gold flex items-center gap-2 mb-5">
+      <span>Yana bir narsa bor</span>
+      <span>→</span>
+    </button>
+
+    <span class="text-[10px] uppercase tracking-[0.22em] text-white/30">
+      ONLINE TAKLIFNOMA
+    </span>
+  </section>
+
+  <!-- ==================== STAGE 3: INTERACTIVE WAX-SEALED ENVELOPE ==================== -->
+  <section id="stage-3" class="stage-section">
+    <p id="envelope-prompt" class="text-[11px] uppercase tracking-[0.25em] text-[#e5a95c] font-semibold mb-4 animate-pulse">
+      KONVERTNI OCHISH UCHUN BOS
+    </p>
+
+    <!-- Closed / Opening Envelope -->
+    <div id="envelope-box" class="envelope-wrapper" title="Konvertni ochish uchun bosing">
+      <div class="envelope-body">
+        <div class="envelope-flap"></div>
+        <div class="envelope-pocket"></div>
+        <span class="font-handwriting text-xl text-[#5a3b32] absolute bottom-5 left-6 z-10 opacity-85">
+          Sen uchun...
+        </span>
+      </div>
+      <!-- Red Wax Seal -->
+      <div class="wax-seal" id="wax-seal-btn">
+        <span class="font-serif-elegant text-2xl font-bold text-[#ffd6dc] drop-shadow">!</span>
+      </div>
+    </div>
+
+    <!-- Unfolded Letter Card (Revealed after seal click) -->
+    <div id="letter-card" class="letter-paper hidden mt-2 mb-5">
+      <div class="flex justify-between items-center border-b border-[#e5a95c]/25 pb-2 mb-3">
+        <span class="text-[10px] uppercase tracking-[0.2em] text-[#9b6b43] font-semibold">Shaxsiy maktub</span>
+        <span class="text-xs text-[#c92a42]">♥</span>
+      </div>
+
+      <div id="letter-body-text" class="font-handwriting text-[22px] sm:text-[24px] leading-[1.35] text-[#261419] space-y-3 whitespace-pre-line"></div>
+
+      <p id="letter-signature" class="font-handwriting text-2xl font-bold text-[#8c2336] text-right mt-4">
+        — Shukurjon
+      </p>
+    </div>
+
+    <button id="to-stage-4-btn" type="button" class="btn-gold hidden mb-4">
+      Kechiraman ❤️
+    </button>
+
+    <span class="text-[10px] uppercase tracking-[0.22em] text-white/30 mt-2">
+      ONLINE TAKLIFNOMA
+    </span>
+  </section>
+
+  <!-- ==================== STAGE 4: FINAL CONFESSION & PLAYFUL "NO" ==================== -->
+  <section id="stage-4" class="stage-section">
+    <!-- Question State -->
+    <div id="confession-box" class="flex flex-col items-center w-full">
+      <p class="text-[11px] uppercase tracking-[0.25em] text-[#e5a95c] font-semibold mb-2">
+        KECHIRGANING UCHUN RAHMAT
+      </p>
+      <h2 id="love-title" class="font-serif-elegant text-4xl sm:text-5xl font-bold gold-gradient-text tracking-tight leading-tight mb-3">
+        Meni sevasanmi?
+      </h2>
+      <p class="font-serif-elegant italic text-base sm:text-lg text-[#fdf8f2]/80 mb-7">
+        Xayollarimdan isming bir zum ham ketmaydi...
+      </p>
+
+      <!-- Buttons Arena -->
+      <div class="relative flex items-center justify-center gap-4 w-full min-h-[110px]">
+        <button id="yes-btn" type="button" class="btn-gold text-base px-8 py-3 z-20">
+          Ha ❤️
+        </button>
+        <button id="no-btn" type="button" class="px-6 py-3 rounded-full bg-white/10 border border-white/15 text-white/75 text-sm font-medium hover:bg-white/15 z-10">
+          Yo'q
+        </button>
+      </div>
+    </div>
+
+    <!-- Celebratory Final State (Shown after clicking "Ha ❤️") -->
+    <div id="final-celebration" class="hidden flex-col items-center text-center py-6">
+      <div class="w-16 h-16 rounded-full bg-[#e63956]/20 border border-[#e63956]/40 flex items-center justify-center mb-4 shadow-[0_0_35px_rgba(230,57,86,0.45)] animate-bounce">
+        <span class="text-3xl">❤️</span>
+      </div>
+      <h2 class="font-serif-elegant text-5xl font-bold gold-gradient-text mb-3">
+        Men ham seni sevaman ❤️
+      </h2>
+      <p class="font-serif-elegant italic text-xl text-[#fdf8f2]/90 max-w-[290px] leading-relaxed mb-5">
+        Endi hamma narsa yanada go'zal bo'ladi...
+      </p>
+      <div class="px-5 py-2.5 rounded-full bg-[#e5a95c]/15 border border-[#e5a95c]/40 text-[#f7d49e] font-serif-elegant text-lg tracking-wide">
+        <span id="final-couple-names">Shukurjon ♾️ Umida</span>
+      </div>
+
+      <button id="replay-btn" type="button" class="mt-8 text-xs text-white/45 hover:text-[#e5a95c] underline underline-offset-4 transition">
+        Qaytadan ko‘rish
+      </button>
+    </div>
+
+    <span class="text-[10px] uppercase tracking-[0.22em] text-white/30 mt-6">
+      ONLINE TAKLIFNOMA
+    </span>
+  </section>
+
+  <!-- ==================== DISCREET CUSTOMIZE BUTTON & MODAL ==================== -->
+  <button id="open-settings-btn" type="button" title="Maktubni tahrirlash"
+    class="fixed bottom-4 right-4 z-40 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-white/40 hover:text-[#e5a95c] transition">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+    </svg>
+  </button>
+
+  <!-- Customization Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-[#1e0710] border border-[#e5a95c]/30 rounded-2xl w-full max-w-md p-5 text-[#fdf8f2] shadow-2xl max-h-[90dvh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-white/10 pb-3 mb-4">
+        <h3 class="font-serif-elegant text-2xl font-semibold text-[#e5a95c]">Maktubni moslash</h3>
+        <button id="close-settings-btn" type="button" class="text-white/60 hover:text-white text-xl px-2">&times;</button>
+      </div>
+
+      <div class="space-y-3.5 text-left text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-white/70 mb-1">Qizning ismi</label>
+            <input id="input-recipient" type="text" value="Umida"
+              class="w-full rounded-lg bg-white/5 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-[#e5a95c]" />
+          </div>
+          <div>
+            <label class="block text-white/70 mb-1">Sizning ismingiz</label>
+            <input id="input-sender" type="text" value="Shukurjon"
+              class="w-full rounded-lg bg-white/5 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-[#e5a95c]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-white/70 mb-1">Maxfiy PIN (4 raqam)</label>
+            <input id="input-pin" type="text" maxlength="4" pattern="\d{4}" value="2012"
+              class="w-full rounded-lg bg-white/5 border border-white/15 px-3 py-2 text-white tracking-widest focus:outline-none focus:border-[#e5a95c]" />
+          </div>
+          <div class="flex items-end">
+            <label class="flex items-center gap-2 cursor-pointer text-white/80 pb-2">
+              <input id="input-show-hint" type="checkbox" checked class="accent-[#e5a95c]" />
+              <span>"Tug'ilgan yilimiz" maslahati</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-white/70 mb-1">Xotira kartochkasi rasmi (ixtiyoriy)</label>
+          <input id="input-photo" type="file" accept="image/*"
+            class="w-full text-xs text-white/70 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-[#e5a95c]/20 file:text-[#e5a95c] hover:file:bg-[#e5a95c]/30" />
+        </div>
+
+        <div>
+          <label class="block text-white/70 mb-1">Konvert ichidagi maktub matni</label>
+          <textarea id="input-letter" rows="6"
+            class="w-full rounded-lg bg-white/5 border border-white/15 p-3 text-white text-sm leading-relaxed focus:outline-none focus:border-[#e5a95c]"></textarea>
+        </div>
+
+        <div id="settings-toast" class="hidden text-center text-emerald-400 text-xs py-1">
+          O‘zgarishlar saqlandi!
+        </div>
+
+        <div class="flex gap-2.5 pt-2">
+          <button id="save-settings-btn" type="button" class="btn-gold flex-1 py-2.5 text-sm">
+            Saqlash va Qo‘llash
+          </button>
+          <button id="reset-settings-btn" type="button" class="btn-outline-gold py-2.5 px-4 text-xs">
+            Asliga qaytarish
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== STATE & DEFAULT CONFIG ====================
+    const DEFAULT_CONFIG = {
+      recipient: "Umida",
+      sender: "Shukurjon",
+      pin: "2012",
+      showHint: true,
+      letter: `Azizim Umida,
+
+Bilaman, men xato qildim. Va buni yozib oqlash emas, tuzatish istayman.
+
+Xafa qilganim uchun, ranjitganim uchun — men kechir.
+
+Sen mening eng to‘g‘ri qarorim, eng chiroyli odatimsan.`
+    };
+
+    let config = { ...DEFAULT_CONFIG };
+    let enteredPin = "";
+    let currentStage = 1;
+    let noClickCount = 0;
+
+    const noLabels = [
+      "Ishonching komilmi?",
+      "Yana bir o'ylab ko'r...",
+      "Xafa qilma :(",
+      "Baribir Ha bosasan ❤️"
+    ];
+
+    // Load saved settings from localStorage if available (v2 key ensures fresh 2012 default)
+    try {
+      const saved = localStorage.getItem("umida_letter_config_v2");
+      if (saved) {
+        config = { ...DEFAULT_CONFIG, ...JSON.parse(saved) };
+      }
+    } catch (e) {
+      console.warn("LocalStorage unavailable", e);
+    }
+
+    // ==================== INITIALIZE AMBIENT PARTICLES ====================
+    function createAmbientParticles() {
+      const container = document.getElementById("particles-container");
+      container.innerHTML = "";
+      const colors = ["#e5a95c", "#f7d49e", "#e63956", "#ff8fa3"];
+      for (let i = 0; i < 28; i++) {
+        const dot = document.createElement("div");
+        dot.className = "particle";
+        const size = Math.random() * 4 + 2;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        dot.style.boxShadow = `0 0 ${size * 2}px ${dot.style.backgroundColor}`;
+        dot.style.animationDuration = `${Math.random() * 8 + 7}s`;
+        dot.style.animationDelay = `${Math.random() * 6}s`;
+        container.appendChild(dot);
+      }
+    }
+
+    // ==================== FALLING PETALS / HEARTS EFFECT ====================
+    function spawnFallingBurst(type = "roses", count = 36) {
+      const roseSVGs = [
+        `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#d92648"/></svg>`,
+        `<svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2C7 6 5 11 8 16c2 3 6 4 9 1 3-3 2-9-5-15z" fill="#f25c78"/></svg>`,
+        `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#ff8fa3"/></svg>`
+      ];
+
+      const celebrationItems = [
+        ...roseSVGs,
+        `<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z" fill="#e5a95c"/></svg>`
+      ];
+
+      const pool = type === "celebration" ? celebrationItems : roseSVGs;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "falling-item";
+        el.innerHTML = pool[Math.floor(Math.random() * pool.length)];
+        el.style.left = `${Math.random() * 96}vw`;
+        el.style.animationDuration = `${Math.random() * 2.2 + 2.4}s`;
+        el.style.animationDelay = `${Math.random() * 0.9}s`;
+        document.body.appendChild(el);
+
+        setTimeout(() => {
+          el.remove();
+        }, 5500);
+      }
+    }
+
+    // ==================== STAGE NAVIGATION ====================
+    function goToStage(stageNum) {
+      currentStage = stageNum;
+      document.querySelectorAll(".stage-section").forEach((sec, idx) => {
+        if (idx + 1 === stageNum) {
+          sec.classList.add("active");
+        } else {
+          sec.classList.remove("active");
+        }
+      });
+
+      // Update top 4 progress dots
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById(`step-dot-${i}`);
+        if (i === stageNum) {
+          dot.className = "h-1.5 w-7 rounded-full bg-[#e5a95c] transition-all duration-300 shadow-[0_0_8px_rgba(229,169,92,0.6)]";
+        } else if (i < stageNum) {
+          dot.className = "h-1.5 w-4 rounded-full bg-[#e5a95c]/60 transition-all duration-300";
+        } else {
+          dot.className = "h-1.5 w-4 rounded-full bg-white/20 transition-all duration-300";
+        }
+      }
+    }
+
+    // ==================== APPLY CONFIG TO UI ====================
+    function applyConfigToUI() {
+      document.getElementById("display-recipient-top").textContent = `${config.recipient.toUpperCase()} UCHUN`;
+      document.getElementById("letter-body-text").textContent = config.letter;
+      document.getElementById("letter-signature").textContent = `— ${config.sender}`;
+      document.getElementById("final-couple-names").textContent = `${config.sender} ♾️ ${config.recipient}`;
+
+      const statusEl = document.getElementById("pin-status");
+      if (config.showHint) {
+        statusEl.textContent = "Maslahat: Tug'ilgan yilimiz";
+      } else {
+        statusEl.textContent = "4 xonali maxfiy kodni kiriting";
+      }
+    }
+
+    // ==================== STAGE 1: PIN KEYPAD LOGIC ====================
+    function updatePinDots() {
+      const dots = document.querySelectorAll("#pin-dots .pin-dot");
+      dots.forEach((dot, idx) => {
+        if (idx < enteredPin.length) {
+          dot.classList.add("bg-[#e5a95c]", "scale-125", "shadow-[0_0_10px_#e5a95c]");
+          dot.classList.remove("bg-transparent");
+        } else {
+          dot.classList.remove("bg-[#e5a95c]", "scale-125", "shadow-[0_0_10px_#e5a95c]");
+          dot.classList.add("bg-transparent");
+        }
+      });
+    }
+
+    function handleDigitPress(digit) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += digit;
+      updatePinDots();
+
+      if (enteredPin.length === 4) {
+        if (enteredPin === config.pin) {
+          // Correct PIN!
+          document.getElementById("pin-status").innerHTML = `<span class="text-emerald-400">Ochildi ❤️</span>`;
+          spawnFallingBurst("roses", 42);
+          setTimeout(() => {
+            goToStage(2);
+          }, 950);
+        } else {
+          // Wrong PIN shake
+          const dotsContainer = document.getElementById("pin-dots");
+          dotsContainer.classList.add("shake");
+          document.getElementById("pin-status").innerHTML = `<span class="text-rose-400">Kod noto‘g‘ri, qayta urinib ko‘r</span>`;
+          setTimeout(() => {
+            dotsContainer.classList.remove("shake");
+            enteredPin = "";
+            updatePinDots();
+            applyConfigToUI();
+          }, 650);
+        }
+      }
+    }
+
+    document.querySelectorAll(".pin-btn[data-digit]").forEach(btn => {
+      btn.addEventListener("click", () => handleDigitPress(btn.dataset.digit));
+    });
+
+    document.getElementById("pin-clear").addEventListener("click", () => {
+      enteredPin = "";
+      updatePinDots();
+    });
+
+    document.getElementById("pin-back").addEventListener("click", () => {
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots();
+    });
+
+    // Keyboard support for PIN
+    document.addEventListener("keydown", (e) => {
+      if (currentStage === 1 && document.getElementById("settings-modal").classList.contains("hidden")) {
+        if (/^[0-9]$/.test(e.key)) handleDigitPress(e.key);
+        if (e.key === "Backspace") {
+          enteredPin = enteredPin.slice(0, -1);
+          updatePinDots();
+        }
+      }
+    });
+
+    // ==================== STAGE 2 -> STAGE 3 ====================
+    document.getElementById("to-stage-3-btn").addEventListener("click", () => {
+      goToStage(3);
+    });
+
+    // ==================== STAGE 3: ENVELOPE & WAX SEAL ====================
+    const envelopeBox = document.getElementById("envelope-box");
+    const letterCard = document.getElementById("letter-card");
+    const toStage4Btn = document.getElementById("to-stage-4-btn");
+    const envelopePrompt = document.getElementById("envelope-prompt");
+
+    envelopeBox.addEventListener("click", () => {
+      if (envelopeBox.classList.contains("opened")) return;
+      envelopeBox.classList.add("opened");
+      envelopePrompt.textContent = "MAKTUB OCHILDI...";
+      envelopePrompt.classList.remove("animate-pulse");
+
+      setTimeout(() => {
+        envelopeBox.style.display = "none";
+        envelopePrompt.style.display = "none";
+        letterCard.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          letterCard.classList.add("revealed");
+        });
+        toStage4Btn.classList.remove("hidden");
+      }, 650);
+    });
+
+    toStage4Btn.addEventListener("click", () => {
+      goToStage(4);
+    });
+
+    // ==================== STAGE 4: RUNAWAY "NO" & "YES" CELEBRATION ====================
+    const noBtn = document.getElementById("no-btn");
+    const yesBtn = document.getElementById("yes-btn");
+
+    function dodgeNoButton() {
+      noClickCount++;
+      // Update playful label sequentially
+      const labelIdx = Math.min(noClickCount - 1, noLabels.length - 1);
+      noBtn.textContent = noLabels[labelIdx];
+
+      // Random offset within safe viewport bounds
+      const maxX = Math.min(115, window.innerWidth * 0.28);
+      const maxY = 55;
+      const randX = (Math.random() * 2 - 1) * maxX;
+      const randY = (Math.random() * 2 - 1) * maxY;
+      const scale = Math.max(0.72, 1 - noClickCount * 0.06);
+
+      noBtn.style.transform = `translate(${randX}px, ${randY}px) scale(${scale})`;
+
+      // Gently grow "Albatta ❤️" button
+      const yesScale = Math.min(1.22, 1 + noClickCount * 0.05);
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener("mouseenter", dodgeNoButton);
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      dodgeNoButton();
+    });
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      dodgeNoButton();
+    }, { passive: false });
+
+    yesBtn.addEventListener("click", () => {
+      spawnFallingBurst("celebration", 65);
+      document.getElementById("confession-box").classList.add("hidden");
+      const celebration = document.getElementById("final-celebration");
+      celebration.classList.remove("hidden");
+      celebration.classList.add("flex");
+    });
+
+    // Replay button
+    document.getElementById("replay-btn").addEventListener("click", () => {
+      enteredPin = "";
+      updatePinDots();
+      applyConfigToUI();
+
+      // Reset Stage 3 envelope
+      envelopeBox.classList.remove("opened");
+      envelopeBox.style.display = "block";
+      envelopePrompt.style.display = "block";
+      envelopePrompt.textContent = "KONVERTNI OCHISH UCHUN BOS";
+      envelopePrompt.classList.add("animate-pulse");
+      letterCard.classList.add("hidden");
+      letterCard.classList.remove("revealed");
+      toStage4Btn.classList.add("hidden");
+
+      // Reset Stage 4
+      noClickCount = 0;
+      noBtn.textContent = "Yo'q";
+      noBtn.style.transform = "translate(0, 0) scale(1)";
+      yesBtn.style.transform = "scale(1)";
+      document.getElementById("confession-box").classList.remove("hidden");
+      const celebration = document.getElementById("final-celebration");
+      celebration.classList.add("hidden");
+      celebration.classList.remove("flex");
+
+      goToStage(1);
+    });
+
+    // ==================== CUSTOMIZATION MODAL LOGIC ====================
+    const settingsModal = document.getElementById("settings-modal");
+    const inputRecipient = document.getElementById("input-recipient");
+    const inputSender = document.getElementById("input-sender");
+    const inputPin = document.getElementById("input-pin");
+    const inputShowHint = document.getElementById("input-show-hint");
+    const inputLetter = document.getElementById("input-letter");
+    const inputPhoto = document.getElementById("input-photo");
+
+    document.getElementById("open-settings-btn").addEventListener("click", () => {
+      inputRecipient.value = config.recipient;
+      inputSender.value = config.sender;
+      inputPin.value = config.pin;
+      inputShowHint.checked = config.showHint;
+      inputLetter.value = config.letter;
+      settingsModal.classList.remove("hidden");
+      settingsModal.classList.add("flex");
+    });
+
+    document.getElementById("close-settings-btn").addEventListener("click", () => {
+      settingsModal.classList.add("hidden");
+      settingsModal.classList.remove("flex");
+    });
+
+    inputPhoto.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const imgEl = document.getElementById("custom-memory-img");
+        const svgEl = document.getElementById("default-hands-svg");
+        imgEl.src = ev.target.result;
+        imgEl.classList.remove("hidden");
+        svgEl.classList.add("hidden");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("save-settings-btn").addEventListener("click", () => {
+      const cleanPin = inputPin.value.replace(/\D/g, "").slice(0, 4);
+      config.recipient = inputRecipient.value.trim() || "Umida";
+      config.sender = inputSender.value.trim() || "Shukurjon";
+      config.pin = cleanPin.length === 4 ? cleanPin : "2012";
+      config.showHint = inputShowHint.checked;
+      config.letter = inputLetter.value.trim() || DEFAULT_CONFIG.letter;
+
+      try {
+        localStorage.setItem("umida_letter_config_v2", JSON.stringify(config));
+      } catch (e) {}
+
+      enteredPin = "";
+      updatePinDots();
+      applyConfigToUI();
+
+      const toast = document.getElementById("settings-toast");
+      toast.classList.remove("hidden");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        settingsModal.classList.add("hidden");
+        settingsModal.classList.remove("flex");
+      }, 750);
+    });
+
+    document.getElementById("reset-settings-btn").addEventListener("click", () => {
+      config = { ...DEFAULT_CONFIG };
+      try {
+        localStorage.removeItem("umida_letter_config_v2");
+      } catch (e) {}
+      document.getElementById("custom-memory-img").classList.add("hidden");
+      document.getElementById("default-hands-svg").classList.remove("hidden");
+      enteredPin = "";
+      updatePinDots();
+      applyConfigToUI();
+      settingsModal.classList.add("hidden");
+      settingsModal.classList.remove("flex");
+    });
+
+    // Boot
+    createAmbientParticles();
+    applyConfigToUI();
+  </script>
+</body>
+</html>
