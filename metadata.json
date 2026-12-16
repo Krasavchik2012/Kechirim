@@ -1,0 +1,6 @@
+{
+  "name": "Umida uchun — Maxfiy Maktub",
+  "description": "4 bosqichli maxfiy ishqiy maktub va onlayn taklifnoma.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
