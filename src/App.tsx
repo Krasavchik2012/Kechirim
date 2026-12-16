@@ -507,7 +507,7 @@ export default function App() {
               <img
                 src={
                   config.customPhoto ||
-                  '/assets/aistudio/Screenshot_20261216_140122_Snapchat_92e1aae4.jpg'
+                  `${import.meta.env.BASE_URL}assets/aistudio/Screenshot_20261216_140122_Snapchat_92e1aae4.jpg`
                 }
                 alt="Bizning xotiralarimiz"
                 className="w-full h-full object-cover object-top"
