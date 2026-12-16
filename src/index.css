@@ -18,7 +18,7 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100dvh;
-  background: radial-gradient(circle at 50% 35%, #340b1b 0%, #1d050f 55%, #0c0206 100%);
+  background: #0b0418;
   color: var(--cream);
   font-family: 'Plus Jakarta Sans', sans-serif;
   overflow-x: hidden;
@@ -43,27 +43,32 @@ body {
   font-family: 'Caveat', cursive;
 }
 
-/* Ambient floating particles */
-.particle {
+/* Ambient floating hearts & names */
+.floating-ambient {
   position: absolute;
-  border-radius: 50%;
+  top: 0;
   opacity: 0;
-  animation: floatUp linear infinite;
+  animation: floatUpSway linear infinite;
+  will-change: transform, opacity;
 }
 
-@keyframes floatUp {
+@keyframes floatUpSway {
   0% {
-    transform: translateY(105vh) scale(0.5);
+    transform: translateY(105vh) translateX(0px) scale(0.8);
     opacity: 0;
   }
-  20% {
-    opacity: 0.75;
+  15% {
+    opacity: 0.85;
   }
-  80% {
-    opacity: 0.6;
+  50% {
+    transform: translateY(48vh) translateX(14px) scale(1);
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0.65;
   }
   100% {
-    transform: translateY(-10vh) scale(1.1);
+    transform: translateY(-12vh) translateX(-10px) scale(1.08);
     opacity: 0;
   }
 }
@@ -97,8 +102,9 @@ body {
   width: 64px;
   height: 64px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(229, 169, 92, 0.18);
+  background: rgba(14, 7, 28, 0.55);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(229, 169, 92, 0.34);
   color: var(--cream);
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.5rem;
@@ -108,13 +114,13 @@ body {
   justify-content: center;
   transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
 }
 
 .pin-btn:hover {
-  background: rgba(229, 169, 92, 0.16);
-  border-color: rgba(229, 169, 92, 0.6);
-  box-shadow: 0 0 20px rgba(229, 169, 92, 0.25);
+  background: rgba(229, 169, 92, 0.22);
+  border-color: rgba(229, 169, 92, 0.72);
+  box-shadow: 0 0 22px rgba(229, 169, 92, 0.35);
   transform: translateY(-2px);
 }
 

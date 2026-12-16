@@ -4,6 +4,7 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import glowingHeartsBg from './assets/images/glowing_hearts_background_1797423206618.jpg';
 
 interface LetterConfig {
   recipient: string;
@@ -14,8 +15,10 @@ interface LetterConfig {
   customPhoto?: string | null;
 }
 
-interface AmbientParticle {
+interface FloatingAmbientItem {
   id: number;
+  kind: 'heart' | 'word';
+  text?: 'Umida' | 'Shukur';
   size: number;
   left: string;
   color: string;
@@ -120,16 +123,37 @@ export default function App() {
   const [draftPhoto, setDraftPhoto] = useState<string | null>(config.customPhoto ?? null);
   const [settingsSavedToast, setSettingsSavedToast] = useState(false);
 
-  const ambientParticles = useMemo<AmbientParticle[]>(() => {
-    const colors = ['#e5a95c', '#f7d49e', '#e63956', '#ff8fa3'];
-    return Array.from({ length: 28 }, (_, i) => ({
-      id: i,
-      size: Math.random() * 4 + 2,
-      left: `${Math.random() * 100}%`,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      duration: `${Math.random() * 8 + 7}s`,
-      delay: `${Math.random() * 6}s`,
-    }));
+  const floatingItems = useMemo<FloatingAmbientItem[]>(() => {
+    const heartColors = ['#ff5fa2', '#e879f9', '#c084fc', '#fb7185', '#f7d49e'];
+    const wordColors = ['#fbcfe8', '#f5d0fe', '#fde68a', '#fda4af'];
+    const items: FloatingAmbientItem[] = [];
+
+    for (let i = 0; i < 18; i++) {
+      items.push({
+        id: i,
+        kind: 'heart',
+        size: Math.round(Math.random() * 12 + 14),
+        left: `${Math.round(Math.random() * 92 + 4)}%`,
+        color: heartColors[i % heartColors.length],
+        duration: `${(Math.random() * 7 + 8).toFixed(1)}s`,
+        delay: `${(Math.random() * 7).toFixed(1)}s`,
+      });
+    }
+
+    for (let i = 0; i < 10; i++) {
+      items.push({
+        id: 100 + i,
+        kind: 'word',
+        text: i % 2 === 0 ? 'Umida' : 'Shukur',
+        size: Math.round(Math.random() * 6 + 20),
+        left: `${Math.round(Math.random() * 82 + 6)}%`,
+        color: wordColors[i % wordColors.length],
+        duration: `${(Math.random() * 7 + 9).toFixed(1)}s`,
+        delay: `${(Math.random() * 8).toFixed(1)}s`,
+      });
+    }
+
+    return items;
   }, []);
 
   const spawnFallingBurst = useCallback((type: 'roses' | 'celebration', count: number) => {
@@ -306,22 +330,54 @@ export default function App() {
 
   return (
     <div className="relative min-h-dvh w-full flex flex-col items-center justify-center overflow-x-hidden">
-      {/* Floating ambient particles */}
+      {/* Enhanced Glowing Hearts Background */}
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <img
+          src={glowingHeartsBg}
+          alt=""
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-center scale-105"
+        />
+        <div className="absolute inset-0 bg-[#0b0418]/45" />
+      </div>
+
+      {/* Floating hearts and "Umida" / "Shukur" words */}
       <div className="fixed inset-0 pointer-events-none z-[1] overflow-hidden">
-        {ambientParticles.map((p) => (
+        {floatingItems.map((item) => (
           <div
-            key={p.id}
-            className="particle"
+            key={item.id}
+            className="floating-ambient"
             style={{
-              width: `${p.size}px`,
-              height: `${p.size}px`,
-              left: p.left,
-              backgroundColor: p.color,
-              boxShadow: `0 0 ${p.size * 2}px ${p.color}`,
-              animationDuration: p.duration,
-              animationDelay: p.delay,
+              left: item.left,
+              animationDuration: item.duration,
+              animationDelay: item.delay,
             }}
-          />
+          >
+            {item.kind === 'heart' ? (
+              <svg
+                width={item.size}
+                height={item.size}
+                viewBox="0 0 24 24"
+                style={{ filter: `drop-shadow(0 0 8px ${item.color})` }}
+              >
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                  fill={item.color}
+                />
+              </svg>
+            ) : (
+              <span
+                className="font-handwriting font-semibold tracking-wide whitespace-nowrap select-none"
+                style={{
+                  fontSize: `${item.size}px`,
+                  color: item.color,
+                  textShadow: `0 0 14px ${item.color}`,
+                }}
+              >
+                {item.text}
+              </span>
+            )}
+          </div>
         ))}
       </div>
 
